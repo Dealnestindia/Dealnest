@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover useful products, smart picks and shopping deals at DealNest.">
+  <title>DealNest – Smart Shopping Starts Here</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: #101b35;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: #ff9f43;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #ffad5c;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #101b35, #1d3c69);
+      color: white;
+      padding: 75px 7%;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: #ffad5c;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #d8e2f5;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      margin-top: 28px;
+      background: #ff9f43;
+      color: #172033;
+      padding: 14px 27px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero-btn:hover {
+      background: #ffc078;
+    }
+
+    .container {
+      width: 86%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 55px 0 12px;
+      font-size: 30px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #667085;
+      margin-bottom: 28px;
+    }
+
+    .search-box {
+      max-width: 600px;
+      margin: 0 auto 25px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px 18px;
+      border: 1px solid #dce2ec;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .category-btn {
+      border: 1px solid #dce2ec;
+      background: white;
+      padding: 10px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .category-btn.active,
+    .category-btn:hover {
+      background: #101b35;
+      color: white;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 23px;
+      padding-bottom: 50px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 22px rgba(20, 35, 65, 0.07);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(20, 35, 65, 0.12);
+    }
+
+    .product-image {
+      height: 185px;
+      background: linear-gradient(135deg, #e8eef9, #f8e8d8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 65px;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 19px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #b85e0b;
+      background: #fff0df;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .product-info h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+      line-height: 1.4;
+    }
+
+    .product-info p {
+      color: #667085;
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 39px;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .store-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .store-btn {
+      flex: 1;
+      text-align: center;
+      padding: 11px 5px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      color: white;
+      background: #f28c28;
+    }
+
+    .store-btn.flipkart {
+      background: #1769d2;
+    }
+
+    .store-btn.disabled {
+      opacity: .45;
+      pointer-events: none;
+    }
+
+    .disclosure {
+      text-align: center;
+      color: #687386;
+      font-size: 12px;
+      line-height: 1.6;
+      padding: 0 15px 30px;
+    }
+
+    .share-section {
+      background: #e9eef8;
+      padding: 45px 7%;
+      text-align: center;
+    }
+
+    .share-section h2 {
+      margin-bottom: 12px;
+    }
+
+    .share-section p {
+      color: #667085;
+      margin-bottom: 22px;
+    }
+
+    .share-btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 13px 23px;
+      border-radius: 8px;
+      color: white;
+      background: #168c52;
+      font-weight: bold;
+      margin: 5px;
+    }
+
+    .share-btn.instagram {
+      background: #c13584;
+    }
+
+    footer {
+      background: #101b35;
+      color: #d5dced;
+      padding: 30px 7%;
+      text-align: center;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    footer a {
+      color: #ffad5c;
+      text-decoration: none;
+    }
+
+    .empty {
+      text-align: center;
+      grid-column: 1 / -1;
+      padding: 35px;
+      color: #667085;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 60px 6%;
+      }
+
+      .container {
+        width: 92%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">DealNest.</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#share">Share</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Discover Smart Deals.<br>
+      <span>Shop Smarter.</span>
+    </h1>
+
+    <p>
+      Find useful products, explore shopping options
+      and discover things worth checking out.
+      Your smart shopping journey starts here!
+    </p>
+
+    <a href="#products" class="hero-btn">Explore Products →</a>
+  </section>
+
+  <main class="container" id="products">
+
+    <h2 class="section-title">Our Top Picks</h2>
+    <p class="section-subtitle">
+      Explore products from popular shopping stores.
+    </p>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search products..."
+      >
+    </div>
+
+    <div class="categories">
+      <button class="category-btn active" data-category="All">All</button>
+      <button class="category-btn" data-category="Electronics">Electronics</button>
+      <button class="category-btn" data-category="Home">Home</button>
+      <button class="category-btn" data-category="Fashion">Fashion</button>
+      <button class="category-btn" data-category="Accessories">Accessories</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <p class="disclosure">
+      Disclosure: Some links on this website are affiliate links.
+      We may earn a commission from qualifying purchases, at no
+      additional cost to you.
+      <br>
+      As an Amazon Associate I earn from qualifying purchases.
+    </p>
+
+  </main>
+
+  <section class="share-section" id="share">
+    <h2>Share DealNest with Friends</h2>
+    <p>Found something useful? Share our website with others.</p>
+
+    <a class="share-btn" id="whatsappShare"
+       href="#" target="_blank" rel="noopener">
+      Share on WhatsApp
+    </a>
+
+    <a class="share-btn instagram"
+       href="https://www.instagram.com/"
+       target="_blank" rel="noopener">
+      Open Instagram
+    </a>
+  </section>
+
+  <section class="container" id="about">
+    <h2 class="section-title">About DealNest</h2>
+    <p class="section-subtitle">
+      DealNest helps visitors discover products and compare
+      shopping options from online stores.
+      We aim to make product discovery simple and convenient.
+    </p>
+  </section>
+
+  <footer>
+    <h2>DealNest.</h2>
+    <p>Discover More. Shop Smarter.</p>
+    <p>© 2026 DealNest. All rights reserved.</p>
+    <p>Affiliate links may earn us a commission on qualifying purchases.</p>
+  </footer>
+
+  <script>
+    // =========================================
+    // ADD OR EDIT YOUR PRODUCTS IN THIS SECTION
+    // =========================================
+
+    const products = [
+
+      {
+        name: "Wireless Earbuds",
+        category: "Electronics",
+        description: "Explore wireless audio products and compare options.",
+        icon: "🎧",
+        image: "",
+        amazon: "",
+        flipkart: ""
+      },
+
+      {
+        name: "Smart Watch",
+        category: "Electronics",
+        description: "Explore smart watches and their features.",
+        icon: "⌚",
+        image: "",
+        amazon: "",
+        flipkart: ""
+      },
+
+      {
+        name: "Desk Lamp",
+        category: "Home",
+        description: "A useful product idea for your study desk.",
+        icon: "💡",
+        image: "",
+        amazon: "",
+        flipkart: ""
+      },
+
+      {
+        name: "Backpack",
+        category: "Fashion",
+        description: "Explore bags for everyday use.",
+        icon: "🎒",
+        image: "",
+        amazon: "",
+        flipkart: ""
+      },
+
+      {
+        name: "Mobile Stand",
+        category: "Accessories",
+        description: "A handy accessory for your phone.",
+        icon: "📱",
+        image: "",
+        amazon: "",
+        flipkart: ""
+      },
+
+      {
+        name: "Bluetooth Speaker",
+        category: "Electronics",
+        description: "Explore portable speaker options.",
+        icon: "🔊",
+        image: "",
+        amazon: "",
+        flipkart: ""
+      }
+
+    ];
+
+    // =========================================
+    // WEBSITE DISPLAY CODE - DO NOT CHANGE
+    // =========================================
+
+    const grid = document.getElementById("productGrid");
+    const search = document.getElementById("search");
+    const categoryButtons = document.querySelectorAll(".category-btn");
+
+    let selectedCategory = "All";
+
+    function renderProducts() {
+      const searchText = search.value.toLowerCase();
+
+      const filtered = products.filter(product => {
+        const matchesSearch =
+          product.name.toLowerCase().includes(searchText) ||
+          product.description.toLowerCase().includes(searchText);
+
+        const matchesCategory =
+          selectedCategory === "All" ||
+          product.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+      });
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty">No products found.</div>';
+        return;
+      }
+
+      filtered.forEach(product => {
+        const amazonLink = product.amazon.trim();
+        const flipkartLink = product.flipkart.trim();
+
+        const imageContent = product.image.trim()
+          ? `<img src="${product.image}" alt="${product.name}">`
+          : product.icon;
+
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        card.innerHTML = `
+          <div class="product-image">${imageContent}</div>
+
+          <div class="product-info">
+            <span class="tag">${product.category}</span>
+
+            <h3>${product.name}</h3>
+
+            <p>${product.description}</p>
+
+            <div class="price">Check latest price on store</div>
+
+            <div class="store-buttons">
+              <a class="store-btn ${amazonLink ? "" : "disabled"}"
+                 href="${amazonLink || "#"}"
+                 target="_blank"
+                 rel="sponsored nofollow noopener">
+                 Amazon
+              </a>
+
+              <a class="store-btn flipkart ${flipkartLink ? "" : "disabled"}"
+                 href="${flipkartLink || "#"}"
+                 target="_blank"
+                 rel="sponsored nofollow noopener">
+                 Flipkart
+              </a>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    search.addEventListener("input", renderProducts);
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        categoryButtons.forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+        selectedCategory = button.dataset.category;
+
+        renderProducts();
+      });
+    });
+
+    // WhatsApp sharing
+    const shareMessage =
+      "Check out DealNest for useful product discoveries!";
+
+    document.getElementById("whatsappShare").href =
+      "https://wa.me/?text=" +
+      encodeURIComponent(shareMessage + " " + window.location.href);
+
+    renderProducts();
+  </script>
+
+</body>
+</html>
